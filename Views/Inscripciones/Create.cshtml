@@ -1,0 +1,12 @@
+@model FestivalComics.Models.Persona
+@{ ViewData["Title"] = "Nueva inscripción"; }
+<div class="container mt-4"><h1>Inscripción al Festival de Cómics</h1><p>Ingresa tus datos y selecciona la actividad.</p>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control" /><span asp-validation-for="Nombre" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Apellido" class="form-label"></label><input asp-for="Apellido" class="form-control" /><span asp-validation-for="Apellido" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Edad" class="form-label"></label><input asp-for="Edad" type="number" class="form-control" /><span asp-validation-for="Edad" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="ActividadId" class="form-label"></label><select asp-for="ActividadId" asp-items="ViewBag.Actividades" class="form-select"><option value="">-- Selecciona una actividad --</option></select><span asp-validation-for="ActividadId" class="text-danger"></span></div>
+    <button type="submit" class="btn btn-primary">Guardar inscripción</button> <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form></div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

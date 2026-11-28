@@ -1,0 +1,3 @@
+@model FestivalComics.Models.Actividad
+@{ ViewData["Title"] = "Detalle de actividad"; }
+<div class="container mt-4"><h1>@Model.Nombre</h1><p>@Model.Descripcion</p><p><strong>Lugar:</strong> @Model.Lugar</p><h3>Personas inscritas</h3><ul>@foreach (var persona in Model.Personas) { <li>@persona.Nombre @persona.Apellido</li> }</ul><a asp-action="Index" class="btn btn-secondary">Volver</a></div>

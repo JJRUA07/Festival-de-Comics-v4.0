@@ -1,0 +1,43 @@
+@model FestivalComics.Models.Persona
+
+<div class="container mt-4">
+
+    <div class="alert alert-success">
+
+        <h2>¡Inscripción recibida!</h2>
+
+        <p>
+            Gracias por inscribirte al Festival de cómics,
+            @Model.Nombre.
+        </p>
+
+    </div>
+
+    <div class="card p-4">
+
+        <h3>Datos del asistente</h3>
+
+        <p>
+            <strong>Nombre:</strong>
+            @Model.Nombre
+        </p>
+
+        <p>
+            <strong>Apellido:</strong>
+            @Model.Apellido
+        </p>
+
+        <p>
+            <strong>Edad:</strong>
+            @Model.Edad años
+        </p>
+
+        <a asp-controller="Inscripciones"
+           asp-action="Index"
+           class="btn btn-primary">
+            Volver al formulario
+        </a>
+
+    </div>
+
+</div>
